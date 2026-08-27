@@ -2,9 +2,7 @@
 
 > **"OptiSQL is an AI agent that analyzes slow SQL queries, explains the bottleneck in plain English, recommends indexes or query rewrites, and proves the speed-up with before/after benchmarks — all on a realistic 1-million-row database."**
 
-![Demo](assets/demo.gif)
-
-> **Note:** `assets/demo.gif` is a placeholder — record a short screen capture of the agent running (Phase 7) and drop it here. The GIF at the top of the README is what makes recruiters stop scrolling.
+![OptiSQL hero](assets/hero.png)
 
 ---
 
@@ -17,11 +15,21 @@
 
 ### Example result
 
+![Benchmark before/after](assets/benchmark.png)
+
 | Metric | Before | After | Speed-up |
 |---|---|---|---|
 | Query: `SELECT * FROM orders WHERE customer_id = 12345` | ~1,200 ms | ~8 ms | **99%** |
 
-## How it works
+### Explained simply
+
+![Explained simply](assets/explain.png)
+
+Every report ends with a **"What I changed, explained simply"** section — a friendly, jargon-free walkthrough written for a complete beginner. No database knowledge needed to understand what the agent did and why it's faster.
+
+### How it works
+
+![Architecture](assets/architecture.png)
 
 ```mermaid
 flowchart TD
@@ -121,7 +129,12 @@ sql-tuning-agent/
 ├── app.py               ← Streamlit demo UI
 ├── tests/               ← pytest tests
 └── assets/
-    └── demo.gif         ← the agent in action
+    ├── hero.png           ← README header image
+    ├── architecture.png   ← how it works diagram
+    ├── benchmark.png      ← before/after chart
+    ├── explain.png        ← "explained simply" feature card
+    ├── avatar.png         ← project/personal avatar
+    └── make_images.py     ← regenerates all images
 ```
 
 ## Safety by design
