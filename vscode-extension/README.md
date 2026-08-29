@@ -27,7 +27,7 @@ it in plain English.
 - **Author:** Shubham Singh
 - **VS Code Marketplace ID:** `shubh835780.optisql-tuner`
 - **Open VSX ID:** `shubh835780.optisql`
-- **Version:** `0.1.3`
+- **Version:** `0.1.4`
 - **Engine:** VS Code `^1.90.0`
 - **Homepage / repo:** https://github.com/shubh835780/OptiSQL
 
@@ -60,9 +60,9 @@ it in plain English.
 
 ### Option C — from a `.vsix` file
 
-1. Download `optisql-tuner-0.1.3.vsix` from the [GitHub Releases](https://github.com/shubh835780/OptiSQL/releases) (or build it — see below).
+1. Download `optisql-tuner-0.1.4.vsix` from the [GitHub Releases](https://github.com/shubh835780/OptiSQL/releases) (or build it — see below).
 2. In VS Code, open the **Extensions** view (`Ctrl+Shift+X`).
-3. Click the **⋯** menu → **Install from VSIX…** → select `optisql-tuner-0.1.3.vsix`.
+3. Click the **⋯** menu → **Install from VSIX…** → select `optisql-tuner-0.1.4.vsix`.
 4. Reload VS Code.
 5. Run **`OptiSQL: Set Anthropic API key`** (`Ctrl+Shift+P`) and paste your key.
 
@@ -135,7 +135,7 @@ npm run compile        # tsc -p ./
 
 # Sign the bundled agent runtime with your Ed25519 private key, then package.
 # Set OPTISQL_SIGNING_KEY (or pass --key path/to/private.pem) to sign.
-npm run package        # sign + vsce package -> optisql-tuner-0.1.3.vsix
+npm run package        # sign + vsce package -> optisql-tuner-0.1.4.vsix
 ```
 
 > **The signing key is yours to keep.** Run
