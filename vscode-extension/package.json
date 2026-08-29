@@ -2,7 +2,7 @@
   "name": "optisql",
   "displayName": "OptiSQL",
   "description": "SQL performance-tuning AI agent that diagnoses slow queries, applies a fix on a copy, and proves the speed-up with before/after benchmarks.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "shubh835780",
   "author": "Shubham Singh",
   "license": "MIT",
@@ -161,7 +161,8 @@
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "package": "vsce package"
+    "sign": "node scripts/sign-agent.mjs",
+    "package": "npm run sign && vsce package --no-dependencies"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",

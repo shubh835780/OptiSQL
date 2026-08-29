@@ -3,6 +3,8 @@
 src/**
 node_modules/**
 .gitignore
+scripts/**
+.keys/**
 **/*.ts
 !agent/**/*.ts
 media/**
@@ -17,5 +19,7 @@ agent/**.venv
 **/venv/**
 **/.venv/**
 **/*.vsix
+**/integrity.json
+!agent/integrity.json
 README.md
 CHANGELOG.md

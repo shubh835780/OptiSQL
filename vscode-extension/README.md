@@ -26,7 +26,7 @@ it in plain English.
 - **Publisher:** `shubh835780`
 - **Author:** Shubham Singh
 - **Extension ID:** `optisql`
-- **Version:** `0.1.1`
+- **Version:** `0.1.2`
 - **Engine:** VS Code `^1.90.0`
 - **Homepage / repo:** https://github.com/shubh835780/OptiSQL
 
@@ -51,9 +51,9 @@ it in plain English.
 
 ### Option B — from a `.vsix` file
 
-1. Download `optisql-0.1.1.vsix` from the [GitHub Releases](https://github.com/shubh835780/OptiSQL/releases) (or build it — see below).
+1. Download `optisql-0.1.2.vsix` from the [GitHub Releases](https://github.com/shubh835780/OptiSQL/releases) (or build it — see below).
 2. In VS Code, open the **Extensions** view (`Ctrl+Shift+X`).
-3. Click the **⋯** menu → **Install from VSIX…** → select `optisql-0.1.1.vsix`.
+3. Click the **⋯** menu → **Install from VSIX…** → select `optisql-0.1.2.vsix`.
 4. Reload VS Code.
 5. Run **`OptiSQL: Set Anthropic API key`** (`Ctrl+Shift+P`) and paste your key.
 
@@ -103,11 +103,19 @@ unindexed database to tune. No real customer data — everything is generated.
 | `optisql.defaultQuery` | `SELECT * FROM orders WHERE customer_id = 12345;` | Query the panel pre-fills. |
 | `optisql.rows` | `100000` | Orders to generate for the demo DB. |
 
-## Safety
+## Safety & integrity
 
 - The agent is read-only: it can never `DROP` / `DELETE` / `UPDATE` / `INSERT` / `ALTER` on your real data.
 - The single write action (`create_index`) operates on a **copy** of the database.
 - The agent loop has a hard iteration cap.
+- **Signed build integrity.** Every build ships an Ed25519-signed manifest
+  (`agent/integrity.json`) covering the bundled Python agent files. On activation
+  the extension re-hashes those files and verifies the signature against the
+  publisher's pinned public key. If any file was changed, or the whole build was
+  re-signed by someone other than the publisher (an impersonated or repackaged
+  copy), the extension refuses to run the agent and explains exactly why. This
+  makes tampering or a spoofed extension **detectable and provable** — not
+  blocked by the marketplace alone.
 
 ## Build from source
 
@@ -115,8 +123,18 @@ unindexed database to tune. No real customer data — everything is generated.
 cd vscode-extension
 npm install
 npm run compile        # tsc -p ./
-npm run package        # vsce package -> optisql-0.1.1.vsix
+
+# Sign the bundled agent runtime with your Ed25519 private key, then package.
+# Set OPTISQL_SIGNING_KEY (or pass --key path/to/private.pem) to sign.
+npm run package        # sign + vsce package -> optisql-0.1.2.vsix
 ```
+
+> **The signing key is yours to keep.** Run
+> `node scripts/sign-agent.mjs --key your-private.pem` (or set
+> `OPTISQL_SIGNING_KEY`) before packaging. The private key is never committed
+> or shipped — only the public key is pinned in `src/integrity.ts`. If you
+> don't sign, the extension still builds but will report "unsigned" on
+> activation and refuse to run the agent.
 
 ## Repository layout
 

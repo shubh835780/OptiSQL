@@ -4,6 +4,7 @@ import * as fs from 'fs';
 import { spawn, ChildProcess } from 'child_process';
 import { SecretStore } from './secrets';
 import { PythonEnv } from './pythonEnv';
+import { IntegrityResult } from './integrity';
 
 export interface AgentRun {
   /** Final markdown report from the agent. */
@@ -19,6 +20,7 @@ export interface AgentRun {
 export class AgentRunner {
   private current: ChildProcess | undefined;
   private readonly agentDir: string;
+  private integrity: IntegrityResult | undefined;
 
   constructor(
     private readonly context: vscode.ExtensionContext,
@@ -31,6 +33,16 @@ export class AgentRunner {
     return !!this.current;
   }
 
+  /**
+   * The integrity check runs once on activation. A manifest that is present but
+   * FAILS its signature or file comparison is a definite tamper / impersonation
+   * — the agent refuses to run. An unsigned (no manifest) build is treated as a
+   * dev build: allowed, but surfaced to the user as a warning.
+   */
+  setIntegrityResult(result: IntegrityResult): void {
+    this.integrity = result;
+  }
+
   async tune(
     query: string,
     onUpdate?: (chunk: string) => void,
@@ -38,6 +50,16 @@ export class AgentRunner {
   ): Promise<AgentRun> {
     if (this.current) {
       throw new Error('OptiSQL is already running a query.');
+    }
+
+    // Security gate: block on a definite tamper / impersonation (manifest
+    // present but failing). An unsigned dev build is allowed (warned upstream).
+    if (this.integrity && !this.integrity.ok && !this.integrity.unsigned) {
+      throw new Error(
+        "OptiSQL will not run: this build failed the publisher's integrity " +
+          'check. It may have been tampered with or impersonated. ' +
+          (this.integrity.detail || '')
+      );
     }
 
     const key = await SecretStore.load(this.context);

@@ -5,6 +5,17 @@ documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-08-29
+
+### Added
+- **Signed build integrity** for the bundled Python agent runtime. Every build
+  ships an Ed25519-signed manifest (`agent/integrity.json`) over the agent
+  files; on activation the extension re-hashes and verifies against the
+  publisher's pinned public key. Tampered, repackaged or impersonated builds are
+  detected and the agent refuses to run; unsigned dev builds are warned but
+  allowed. Adds `src/integrity.ts`, `scripts/sign-agent.mjs` and an npm `sign`
+  script (`package` now signs automatically).
+
 ## [0.1.1] - 2026-08-29
 
 ### Added
@@ -38,6 +49,7 @@ documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en
 - `db.py`: index-creation message now uses the real copy filename.
 - `make_avatar.py` / icon generation for brand-matched profile and extension images.
 
-[Unreleased]: https://github.com/shubh835780/OptiSQL/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/shubh835780/OptiSQL/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/shubh835780/OptiSQL/releases/tag/v0.1.2
 [0.1.1]: https://github.com/shubh835780/OptiSQL/releases/tag/v0.1.1
 [0.1.0]: https://github.com/shubh835780/OptiSQL/releases/tag/v0.1.0

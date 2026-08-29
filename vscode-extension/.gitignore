@@ -3,6 +3,10 @@ node_modules/
 out/
 *.vsix
 
+# Signing keys — NEVER commit the private key. Treat like a password.
+.keys/
+agent/integrity.json
+
 # Python (extension agent runtime)
 agent/**/venv/
 agent/**/.venv/
