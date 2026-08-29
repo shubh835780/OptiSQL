@@ -26,3 +26,9 @@ shop_copy.db
 .idea/
 .DS_Store
 Thumbs.db
+
+# VS Code extension (vscode-extension/)
+vscode-extension/node_modules/
+vscode-extension/out/
+vscode-extension/*.vsix
+vscode-extension/.vsix

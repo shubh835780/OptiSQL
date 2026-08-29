@@ -1,0 +1,130 @@
+# ⚡ OptiSQL — VS Code Extension
+
+**SQL performance-tuning AI agent**, directly in your editor. Paste a slow SQL
+query, and OptiSQL diagnoses the bottleneck, applies a fix on a copy of the
+database, and proves the speed-up with real before/after timings — then explains
+it in plain English.
+
+> Built on the [OptiSQL](https://github.com/shubh835780/OptiSQL) SQL
+> Performance-Tuning AI Agent project.
+
+---
+
+## Features
+
+- 🔍 **Diagnose** — reads the schema and runs `EXPLAIN QUERY PLAN` to find full table scans.
+- 🛠️ **Fix** — adds an index or rewrites the query, **on a copy** of the database (the original is never modified).
+- 📊 **Prove** — benchmarks the query before and after and shows the speed-up.
+- 🗣️ **Explain** — every report ends with a "What I changed, explained simply" section written for a beginner.
+- 💬 **GitHub Copilot** — invoke via the `/optisql` slash command or let the model call OptiSQL as a tool.
+
+## Repository & language metadata
+
+- **Publisher:** `shubh835780`
+- **Extension ID:** `optisql`
+- **Version:** `0.1.0`
+- **Engine:** VS Code `^1.90.0`
+- **Homepage / repo:** https://github.com/shubh835780/OptiSQL
+
+## Requirements
+
+- **VS Code** `1.90.0+`
+- A Python **3.11+** interpreter on your machine (the extension depends on the
+  [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python)
+  for discovery — it auto-installs a virtualenv and dependencies for you on
+  first run, so you never type a `pip` command).
+- An **Anthropic API key** (`sk-ant-...`) from https://console.anthropic.com/
+
+## Install
+
+1. Download the `.vsix` from the [releases](https://github.com/shubh835780/OptiSQL/releases) (or build it — see below).
+2. In VS Code, open the **Extensions** view (`Ctrl+Shift+X`).
+3. Click the **⋯** menu → **Install from VSIX…** → select `optisql-0.1.0.vsix`.
+4. Reload VS Code.
+5. Run **`OptiSQL: Set Anthropic API key`** (`Ctrl+Shift+P`) and paste your key.
+
+> Your API key is stored in VS Code's secure secret storage — never written to
+> disk in plaintext.
+
+## Usage
+
+### Panel (recommended)
+
+- Run **`OptiSQL: Open report panel`**.
+- Pick an **example slow query** or click **Generate demo DB**, then paste a query.
+- Click **⚡ Tune**. The agent runs and renders its report in the panel.
+
+### From the editor
+
+- Open a `.sql` file, select a query, right-click → **OptiSQL: Tune a SQL query**.
+
+### GitHub Copilot
+
+- In Copilot Chat, start with **`/optisql`** and mention a slow query. OptiSQL
+  runs and streams the report into the chat.
+- Or just ask Copilot to "make this query faster" with a SQL file selected — the
+  model can call OptiSQL as a language model tool.
+
+### Example slow queries
+
+```sql
+-- Missing index on orders.customer_id (full scan on 1M rows)
+SELECT * FROM orders WHERE customer_id = 12345;
+
+-- Missing index on orders.status
+SELECT COUNT(*) FROM orders WHERE status = 'pending';
+```
+
+## Demo database
+
+The agent works against a **synthetic** 1M-row e-commerce database. Run
+**`OptiSQL: Generate demo database`** once; the panel then has a real, safely
+unindexed database to tune. No real customer data — everything is generated.
+
+## Settings
+
+| Setting | Default | Description |
+|---|---|---|
+| `optisql.backend` | `direct` | Agent backend: `direct` (Anthropic API) or `langchain`. |
+| `optisql.defaultQuery` | `SELECT * FROM orders WHERE customer_id = 12345;` | Query the panel pre-fills. |
+| `optisql.rows` | `100000` | Orders to generate for the demo DB. |
+
+## Safety
+
+- The agent is read-only: it can never `DROP` / `DELETE` / `UPDATE` / `INSERT` / `ALTER` on your real data.
+- The single write action (`create_index`) operates on a **copy** of the database.
+- The agent loop has a hard iteration cap.
+
+## Build from source
+
+```bash
+cd vscode-extension
+npm install
+npm run compile        # tsc -p ./
+npm run package        # vsce package -> optisql-0.1.0.vsix
+```
+
+## Repository layout
+
+```
+vscode-extension/
+├── package.json       # manifest: commands, panel, Copilot participant + tool
+├── tsconfig.json
+├── src/               # TypeScript extension source
+│   ├── extension.ts   # activate() wiring + commands
+│   ├── pythonEnv.ts   # first-run venv bootstrap
+│   ├── agent.ts       # spawns the Python agent, streams output
+│   ├── panel.ts       # webview UI
+│   ├── copilot.ts     # /optisql slash command + language model tool
+│   └── secrets.ts     # API key storage
+└── agent/             # bundled Python runtime (the OptiSQL agent)
+    ├── agent.py
+    ├── tools.py
+    ├── db.py
+    ├── make_data.py
+    └── requirements.txt
+```
+
+## License
+
+MIT

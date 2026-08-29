@@ -1,0 +1,17 @@
+# Node
+node_modules/
+out/
+*.vsix
+
+# Python (extension agent runtime)
+agent/**/venv/
+agent/**/.venv/
+agent/**/__pycache__/
+agent/**/*.pyc
+agent/shop.db
+agent/shop_copy.db
+agent/.env
+
+# Editor
+.vscode/
+*.log

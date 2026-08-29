@@ -1,0 +1,168 @@
+{
+  "name": "optisql",
+  "displayName": "OptiSQL",
+  "description": "SQL performance-tuning AI agent that diagnoses slow queries, applies a fix on a copy, and proves the speed-up with before/after benchmarks.",
+  "version": "0.1.0",
+  "publisher": "shubh835780",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "AI",
+    "Machine Learning",
+    "Data Science"
+  ],
+  "keywords": [
+    "sql",
+    "database",
+    "performance",
+    "tuning",
+    "index",
+    "llm",
+    "agent",
+    "anthropic",
+    "claude"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:optisql.run",
+    "onCommand:optisql.generateDemoData",
+    "onCommand:optisql.setApiKey",
+    "onCommand:optisql.openPanel"
+  ],
+  "main": "./out/extension.js",
+  "icon": "assets/icon.png",
+  "extensionDependencies": [
+    "ms-python.python"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "optisql.run",
+        "title": "OptiSQL: Tune a SQL query",
+        "category": "OptiSQL"
+      },
+      {
+        "command": "optisql.openPanel",
+        "title": "OptiSQL: Open report panel",
+        "category": "OptiSQL"
+      },
+      {
+        "command": "optisql.generateDemoData",
+        "title": "OptiSQL: Generate demo database",
+        "category": "OptiSQL"
+      },
+      {
+        "command": "optisql.setApiKey",
+        "title": "OptiSQL: Set Anthropic API key",
+        "category": "OptiSQL"
+      }
+    ],
+    "configuration": {
+      "title": "OptiSQL",
+      "properties": {
+        "optisql.backend": {
+          "type": "string",
+          "enum": ["direct", "langchain"],
+          "enumDescriptions": [
+            "Direct Anthropic Messages API (fast, no extra deps)",
+            "LangChain agent (requires langchain packages)"
+          ],
+          "default": "direct",
+          "description": "Which agent implementation to run."
+        },
+        "optisql.defaultQuery": {
+          "type": "string",
+          "default": "SELECT * FROM orders WHERE customer_id = 12345;",
+          "description": "The query the panel pre-fills."
+        },
+        "optisql.rows": {
+          "type": "number",
+          "default": 100000,
+          "description": "Number of orders to generate for the demo database (0 for default 1M)."
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "sql",
+        "extensions": [".sql"],
+        "aliases": ["SQL"]
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "optisql.run",
+          "when": "editorHasSelection && editorLangId == sql",
+          "group": "1_modification@10"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "optisql",
+          "title": "OptiSQL",
+          "icon": "$(zap)"
+        }
+      ]
+    },
+    "views": {
+      "optisql": [
+        {
+          "id": "optisql.queries",
+          "name": "Example slow queries",
+          "type": "tree"
+        }
+      ]
+    },
+    "chatParticipants": [
+      {
+        "id": "optisql.tune",
+        "name": "optisql",
+        "description": "Tune a slow SQL query with OptiSQL and get a plain-English report with before/after timings.",
+        "isSticky": true
+      }
+    ],
+    "lm": {
+      "tools": [
+        {
+          "name": "optisql_run",
+          "displayName": "OptiSQL: Tune a SQL query",
+          "description": "Tune a slow SQL query with the OptiSQL agent. Returns a report with diagnosis, the fix, and before/after timings. Use when the user asks to optimize, speed up, or explain a slow SQL query.",
+          "toolReferenceName": "optisql.run",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "The slow SQL SELECT query to tune."
+              }
+            },
+            "required": ["query"]
+          }
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/python-extension": "^1.0.5",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.5.0"
+  }
+}

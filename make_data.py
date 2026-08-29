@@ -13,11 +13,16 @@ is synthetic -- safe to commit a generated sample, and regenerating is cheap.
 """
 
 import argparse
+import os
 import random
 import sqlite3
 from datetime import datetime, timedelta
 
 from faker import Faker
+
+# Allow the host (e.g. the VS Code extension) to override the output path.
+def default_db_path() -> str:
+    return os.environ.get("OPTISQL_DB_PATH", "shop.db")
 
 
 def make_connection(db_path: str) -> sqlite3.Connection:
@@ -75,7 +80,7 @@ def generate(n_customers: int, n_orders: int, seed: int = 42) -> None:
     fake = Faker()
     Faker.seed(seed)
 
-    con = make_connection("shop.db")
+    con = make_connection(default_db_path())
     cur = con.cursor()
     build_schema(cur)
 
@@ -86,7 +91,7 @@ def generate(n_customers: int, n_orders: int, seed: int = 42) -> None:
         cur.executemany(
             "INSERT INTO customers (name, email, country, created_at) VALUES (?, ?, ?, ?)",
             [
-                (fake.name(), fake.email(), fake.country(), fake.date().isoformat())
+                (fake.name(), fake.email(), fake.country(), str(fake.date()))
                 for _ in range(min(BATCH, n_customers - start))
             ],
         )

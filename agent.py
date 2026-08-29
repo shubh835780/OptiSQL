@@ -16,6 +16,8 @@ Run:  python agent.py "SELECT * FROM orders WHERE customer_id = 12345;"
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 from dotenv import load_dotenv
 
 from tools import TOOLS, run_tool

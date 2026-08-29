@@ -6,6 +6,7 @@ write operation (create_index) operates on a COPY of the database so
 the original is never modified.
 """
 
+import os
 import sqlite3
 import shutil
 import statistics
@@ -13,8 +14,10 @@ import time
 from pathlib import Path
 
 
-DB_PATH = Path("shop.db")
-COPY_PATH = Path("shop_copy.db")
+# Allow the host (e.g. the VS Code extension) to override where the database
+# lives so the agent can run from an arbitrary working directory.
+DB_PATH = Path(os.environ.get("OPTISQL_DB_PATH", "shop.db"))
+COPY_PATH = Path(os.environ.get("OPTISQL_COPY_PATH", "shop_copy.db"))
 
 
 def _connect(path: str | Path, read_only: bool = True) -> sqlite3.Connection:
@@ -135,9 +138,9 @@ def create_index(table: str, column: str) -> str:
         cur.execute(f"CREATE INDEX IF NOT EXISTS {index_name} ON {table} ({column})")
         con.commit()
         return (
-            f"Index '{index_name}' created on shop_copy.db.\n"
+            f"Index '{index_name}' created on {COPY_PATH.name}.\n"
             f"  Table: {table}, Column: {column}\n"
-            f"  You can now benchmark against shop_copy.db to compare performance."
+            f"  You can now benchmark against {COPY_PATH.name} to compare performance."
         )
     except Exception as e:
         return f"Failed to create index: {e}"
