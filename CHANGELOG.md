@@ -1,0 +1,36 @@
+# Changelog
+
+All notable changes to the OptiSQL project and its VS Code extension are
+documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-08-29
+
+### Added
+- Initial release of the OptiSQL **SQL performance-tuning AI agent**.
+- Two agent implementations: direct Anthropic Messages API (`agent.py`) and LangChain (`agent_langchain.py`).
+- Safe database layer (`db.py`): read-only by default, index creation only on a copy.
+- Tool guardrails (`tools.py`) that refuse `DROP` / `DELETE` / `UPDATE` / `INSERT` / `ALTER`.
+- Synthetic 1M-row demo database generator (`make_data.py`).
+- Streamlit web UI (`app.py`).
+- "What I changed, explained simply" section in every agent report.
+- **VS Code extension** (`vscode-extension/`):
+  - Webview report panel with query input, backend selector and live progress.
+  - Editor context menu for tuning selected SQL.
+  - Activity-bar tree view with example slow queries.
+  - GitHub Copilot integration: `/optisql` slash command and a language model tool.
+  - First-run Python venv bootstrap — no manual `pip` for users.
+  - Secure API key storage via VS Code secret storage.
+- GitHub Actions workflow to package the `.vsix` and publish to Open VSX / Releases.
+- Marketing images under `assets/` and a generator (`make_images.py`).
+
+### Fixed
+- `make_data.py`: `fake.date()` now coerced with `str()` (newer Faker returns a string, not a `date`).
+- `make_data.py` / `db.py`: read `OPTISQL_DB_PATH` / `OPTISQL_COPY_PATH` so the agent can run from any directory.
+- `agent.py`: importable from an arbitrary working directory (`sys.path` insert).
+- `db.py`: index-creation message now uses the real copy filename.
+- `make_avatar.py` / icon generation for brand-matched profile and extension images.
+
+[Unreleased]: https://github.com/shubh835780/OptiSQL/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/shubh835780/OptiSQL/releases/tag/v0.1.0

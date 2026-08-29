@@ -128,6 +128,10 @@ sql-tuning-agent/
 ├── agent_langchain.py   ← framework version
 ├── app.py               ← Streamlit demo UI
 ├── tests/               ← pytest tests
+├── vscode-extension/    ← VS Code extension (panel + GitHub Copilot) — see its README
+│   ├── package.json
+│   ├── src/             ← TypeScript extension source
+│   └── agent/           ← bundled Python runtime (agent, tools, db, make_data)
 └── assets/
     ├── hero.png           ← README header image
     ├── architecture.png   ← how it works diagram
