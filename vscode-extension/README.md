@@ -8,6 +8,9 @@ it in plain English.
 > Built on the [OptiSQL](https://github.com/shubh835780/OptiSQL) SQL
 > Performance-Tuning AI Agent project.
 
+[![Open VSX](https://img.shields.io/badge/Open%20VSX-shubh835780.optisql-7c5cff)](https://open-vsx.org/extension/shubh835780/optisql)
+[![Install ID](https://img.shields.io/badge/install-%60shubh835780.optisql%60-22d3ee)](https://open-vsx.org/extension/shubh835780/optisql)
+
 ---
 
 ## Features
@@ -37,7 +40,17 @@ it in plain English.
 
 ## Install
 
-1. Download the `.vsix` from the [releases](https://github.com/shubh835780/OptiSQL/releases) (or build it — see below).
+### Option A — from the Open VSX marketplace (recommended)
+
+1. In VS Code, open the **Extensions** view (`Ctrl+Shift+X`).
+2. Search for **"OptiSQL"** → click **Install**. (Extension ID: `shubh835780.optisql`)
+3. Run **`OptiSQL: Set Anthropic API key`** (`Ctrl+Shift+P`) and paste your key.
+
+> Marketplace page: https://open-vsx.org/extension/shubh835780/optisql
+
+### Option B — from a `.vsix` file
+
+1. Download `optisql-0.1.0.vsix` from the [GitHub Releases](https://github.com/shubh835780/OptiSQL/releases) (or build it — see below).
 2. In VS Code, open the **Extensions** view (`Ctrl+Shift+X`).
 3. Click the **⋯** menu → **Install from VSIX…** → select `optisql-0.1.0.vsix`.
 4. Reload VS Code.

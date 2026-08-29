@@ -2,6 +2,11 @@
 
 > **"OptiSQL is an AI agent that analyzes slow SQL queries, explains the bottleneck in plain English, recommends indexes or query rewrites, and proves the speed-up with before/after benchmarks — all on a realistic 1-million-row database."**
 
+[![Open VSX](https://img.shields.io/badge/Open%20VSX-shubh835780.optisql-7c5cff)](https://open-vsx.org/extension/shubh835780/optisql)
+[![VS Code extension](https://img.shields.io/badge/VS%20Code%20extension-bundled-22d3ee)](vscode-extension/README.md)
+[![Platform](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](requirements.txt)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 ![OptiSQL hero](assets/hero.png)
 
 ---
@@ -54,6 +59,22 @@ The LLM can't touch the database directly. Instead it's given a small set of saf
 - **Anthropic Claude** (via direct API **and** LangChain — two implementations)
 - **Faker** (synthetic data)
 - **Streamlit** (demo UI)
+
+## 🧩 Install the VS Code extension
+
+OptiSQL is also a **VS Code extension** with a webview panel and **GitHub Copilot**
+integration (`/optisql` slash command + language model tool).
+
+```
+Extensions view → search "OptiSQL" → Install
+```
+
+Or install the `.vsix` directly: build it with `vsce package`, or grab it from a
+[GitHub Release](https://github.com/shubh835780/OptiSQL/releases).
+
+After installing: run **`OptiSQL: Set Anthropic API key`** → **`OptiSQL: Open report panel`**
+→ paste a slow query → **⚡ Tune**. The agent runs in the background and renders a
+diagnosis with before/after benchmarks. See the [extension README](vscode-extension/README.md).
 
 ## Run it yourself
 
