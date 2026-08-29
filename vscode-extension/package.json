@@ -5,6 +5,10 @@
   "version": "0.1.0",
   "publisher": "shubh835780",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shubh835780/OptiSQL.git"
+  },
   "engines": {
     "vscode": "^1.90.0"
   },
