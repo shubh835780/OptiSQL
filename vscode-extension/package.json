@@ -1,8 +1,8 @@
 {
-  "name": "optisql",
-  "displayName": "OptiSQL",
+  "name": "optisql-tuner",
+  "displayName": "OptiSQL Tuner",
   "description": "SQL performance-tuning AI agent that diagnoses slow queries, applies a fix on a copy, and proves the speed-up with before/after benchmarks.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "publisher": "shubh835780",
   "author": "Shubham Singh",
   "license": "MIT",

@@ -5,6 +5,15 @@ documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-08-29
+
+### Added
+- **Published to the Microsoft VS Code Marketplace** as
+  `shubh835780.optisql-tuner`. The machine `name` was renamed to
+  `optisql-tuner` (the plain `optisql` name is already reserved on the Microsoft
+  Marketplace by another publisher) and display name set to `OptiSQL Tuner` to
+  avoid a display-name collision. Open VSX remains `shubh835780.optisql`.
+
 ## [0.1.2] - 2026-08-29
 
 ### Added
@@ -49,7 +58,8 @@ documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en
 - `db.py`: index-creation message now uses the real copy filename.
 - `make_avatar.py` / icon generation for brand-matched profile and extension images.
 
-[Unreleased]: https://github.com/shubh835780/OptiSQL/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/shubh835780/OptiSQL/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/shubh835780/OptiSQL/releases/tag/v0.1.3
 [0.1.2]: https://github.com/shubh835780/OptiSQL/releases/tag/v0.1.2
 [0.1.1]: https://github.com/shubh835780/OptiSQL/releases/tag/v0.1.1
 [0.1.0]: https://github.com/shubh835780/OptiSQL/releases/tag/v0.1.0

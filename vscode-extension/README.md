@@ -25,8 +25,9 @@ it in plain English.
 
 - **Publisher:** `shubh835780`
 - **Author:** Shubham Singh
-- **Extension ID:** `optisql`
-- **Version:** `0.1.2`
+- **VS Code Marketplace ID:** `shubh835780.optisql-tuner`
+- **Open VSX ID:** `shubh835780.optisql`
+- **Version:** `0.1.3`
 - **Engine:** VS Code `^1.90.0`
 - **Homepage / repo:** https://github.com/shubh835780/OptiSQL
 
@@ -41,7 +42,15 @@ it in plain English.
 
 ## Install
 
-### Option A — from the Open VSX marketplace (recommended)
+### Option A — from the VS Code Marketplace (Microsoft)
+
+1. In VS Code, open the **Extensions** view (`Ctrl+Shift+X`).
+2. Search for **"OptiSQL Tuner"** → click **Install**. (Extension ID: `shubh835780.optisql-tuner`)
+3. Run **`OptiSQL: Set Anthropic API key`** (`Ctrl+Shift+P`) and paste your key.
+
+> Marketplace page: https://marketplace.visualstudio.com/items?itemName=shubh835780.optisql-tuner
+
+### Option B — from the Open VSX marketplace
 
 1. In VS Code, open the **Extensions** view (`Ctrl+Shift+X`).
 2. Search for **"OptiSQL"** → click **Install**. (Extension ID: `shubh835780.optisql`)
@@ -49,11 +58,11 @@ it in plain English.
 
 > Marketplace page: https://open-vsx.org/extension/shubh835780/optisql
 
-### Option B — from a `.vsix` file
+### Option C — from a `.vsix` file
 
-1. Download `optisql-0.1.2.vsix` from the [GitHub Releases](https://github.com/shubh835780/OptiSQL/releases) (or build it — see below).
+1. Download `optisql-tuner-0.1.3.vsix` from the [GitHub Releases](https://github.com/shubh835780/OptiSQL/releases) (or build it — see below).
 2. In VS Code, open the **Extensions** view (`Ctrl+Shift+X`).
-3. Click the **⋯** menu → **Install from VSIX…** → select `optisql-0.1.2.vsix`.
+3. Click the **⋯** menu → **Install from VSIX…** → select `optisql-tuner-0.1.3.vsix`.
 4. Reload VS Code.
 5. Run **`OptiSQL: Set Anthropic API key`** (`Ctrl+Shift+P`) and paste your key.
 
@@ -126,7 +135,7 @@ npm run compile        # tsc -p ./
 
 # Sign the bundled agent runtime with your Ed25519 private key, then package.
 # Set OPTISQL_SIGNING_KEY (or pass --key path/to/private.pem) to sign.
-npm run package        # sign + vsce package -> optisql-0.1.2.vsix
+npm run package        # sign + vsce package -> optisql-tuner-0.1.3.vsix
 ```
 
 > **The signing key is yours to keep.** Run
