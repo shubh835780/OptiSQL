@@ -36,6 +36,8 @@ All against a **100% synthetic 1M-row e-commerce database** (no real customer da
 - Benchmarking properly (median, not mean) changes what you trust
 
 🔗 **Repo (fully open source, MIT):** https://github.com/shubh835780/OptiSQL
+🖥️ **Even better — try it as a VS Code extension** (also works with GitHub Copilot):
+https://open-vsx.org/extension/shubh835780/optisql
 
 If you work with SQL or AI agents, I'd love your thoughts — what would you add next?
 

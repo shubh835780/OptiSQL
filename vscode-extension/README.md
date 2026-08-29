@@ -24,8 +24,9 @@ it in plain English.
 ## Repository & language metadata
 
 - **Publisher:** `shubh835780`
+- **Author:** Shubham Singh
 - **Extension ID:** `optisql`
-- **Version:** `0.1.0`
+- **Version:** `0.1.1`
 - **Engine:** VS Code `^1.90.0`
 - **Homepage / repo:** https://github.com/shubh835780/OptiSQL
 
@@ -50,9 +51,9 @@ it in plain English.
 
 ### Option B — from a `.vsix` file
 
-1. Download `optisql-0.1.0.vsix` from the [GitHub Releases](https://github.com/shubh835780/OptiSQL/releases) (or build it — see below).
+1. Download `optisql-0.1.1.vsix` from the [GitHub Releases](https://github.com/shubh835780/OptiSQL/releases) (or build it — see below).
 2. In VS Code, open the **Extensions** view (`Ctrl+Shift+X`).
-3. Click the **⋯** menu → **Install from VSIX…** → select `optisql-0.1.0.vsix`.
+3. Click the **⋯** menu → **Install from VSIX…** → select `optisql-0.1.1.vsix`.
 4. Reload VS Code.
 5. Run **`OptiSQL: Set Anthropic API key`** (`Ctrl+Shift+P`) and paste your key.
 
@@ -114,7 +115,7 @@ unindexed database to tune. No real customer data — everything is generated.
 cd vscode-extension
 npm install
 npm run compile        # tsc -p ./
-npm run package        # vsce package -> optisql-0.1.0.vsix
+npm run package        # vsce package -> optisql-0.1.1.vsix
 ```
 
 ## Repository layout

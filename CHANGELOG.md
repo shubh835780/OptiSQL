@@ -5,6 +5,12 @@ documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-08-29
+
+### Added
+- `author` field on the VS Code extension manifest so the marketplace listing
+  shows **Shubham Singh** as the author.
+
 ## [0.1.0] - 2026-08-29
 
 ### Added
@@ -32,5 +38,6 @@ documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en
 - `db.py`: index-creation message now uses the real copy filename.
 - `make_avatar.py` / icon generation for brand-matched profile and extension images.
 
-[Unreleased]: https://github.com/shubh835780/OptiSQL/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/shubh835780/OptiSQL/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/shubh835780/OptiSQL/releases/tag/v0.1.1
 [0.1.0]: https://github.com/shubh835780/OptiSQL/releases/tag/v0.1.0

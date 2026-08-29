@@ -2,8 +2,9 @@
   "name": "optisql",
   "displayName": "OptiSQL",
   "description": "SQL performance-tuning AI agent that diagnoses slow queries, applies a fix on a copy, and proves the speed-up with before/after benchmarks.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "shubh835780",
+  "author": "Shubham Singh",
   "license": "MIT",
   "repository": {
     "type": "git",
