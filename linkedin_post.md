@@ -1,52 +1,47 @@
-# LinkedIn Post — OptiSQL
+# LinkedIn Post — OptiSQL is now on the VS Code Marketplace
 
 **Attach these 4 images to your post (LinkedIn shows up to 4 per post):**
-1. [hero.png](https://raw.githubusercontent.com/shubh835780/OptiSQL/master/assets/hero.png)
-2. [architecture.png](https://raw.githubusercontent.com/shubh835780/OptiSQL/master/assets/architecture.png)
-3. [benchmark.png](https://raw.githubusercontent.com/shubh835780/OptiSQL/master/assets/benchmark.png)
-4. [explain.png](https://raw.githubusercontent.com/shubh835780/OptiSQL/master/assets/explain.png)
+1. [vscode-marketplace.png](https://raw.githubusercontent.com/shubh835780/OptiSQL/master/assets/vscode-marketplace.png) — OptiSQL Tuner in the VS Code Extensions search (the hook image)
+2. [benchmark.png](https://raw.githubusercontent.com/shubh835780/OptiSQL/master/assets/benchmark.png)
+3. [explain.png](https://raw.githubusercontent.com/shubh835780/OptiSQL/master/assets/explain.png)
+4. [icon.png](https://raw.githubusercontent.com/shubh835780/OptiSQL/master/vscode-extension/assets/icon.png) (the ⚡ logo)
 
 ---
 
 ## Post body (copy below this line)
 
-⚡ **I built an AI agent that tunes slow SQL queries — and explains every fix in plain English.**
+⚡ **My SQL-tuning AI agent is now on the VS Code Marketplace — install it in one click.**
 
-A single unindexed query on a 1-million-row database went from **1,200 ms to 8 ms — a 99% speed-up**. And it wasn't me who found the fix. It was an agent.
+I built an AI agent that finds slow SQL queries, fixes them, and *proves* the speed-up — all inside VS Code. No terminal, no pip, no setup. Install it, paste a slow query, done.
 
-**Meet OptiSQL** — a SQL performance-tuning AI agent I built from scratch:
+**Meet OptiSQL Tuner:**
 
-🔍 **Diagnoses** why a query is slow (EXPLAIN plans, missing indexes, full table scans)
-🛠️ **Fixes** it — adds indexes or rewrites the query — safely, on a copy of the database
-📊 **Proves** the improvement with real before/after benchmarks
-🗣️ **Explains** what it changed in plain English — so a beginner can follow along too
+🔍 **Diagnoses** — runs `EXPLAIN` to find full table scans & missing indexes
+🛠️ **Fixes** — adds the index or rewrites the query, safely on a copy of the DB
+📊 **Proves** — real before/after benchmarks (this one: 1,200 ms → 8 ms, ~99% faster)
+🗣️ **Explains** — every fix in plain English, like a mentor showing their work
 
-I implemented it **two ways** to understand the difference:
-1. Direct Anthropic API — tool-calling loop built from first principles
-2. LangChain — same agent using `create_tool_calling_agent`
+**Why this one's different:**
+- **Safe by design** — it can never touch your real data. No DROP/DELETE/UPDATE. Ever.
+- **Zero setup** — installs its own Python environment on first run
+- **Works with GitHub Copilot too** — invoke it via `/optisql` or let the model call it as a tool
 
-All against a **100% synthetic 1M-row e-commerce database** (no real customer data, fully reproducible).
+I built the whole thing from scratch — the tool-calling agent loop, the safe database layer, the integrity-signed build that detects tampering, and the full pipeline from GitHub → Marketplace.
 
-**My favorite design decision:** the agent never touches the real database directly. It's given safe, read-only Python tools — it decides which to call, and guardrails keep it from ever running DROP/DELETE/UPDATE.
+**Try it free:**
+🖥️ **VS Code Marketplace:** https://marketplace.visualstudio.com/items?itemName=shubh835780.optisql-tuner
+🐙 **Open VSX (VSCodium/Linux):** https://open-vsx.org/extension/shubh835780/optisql-tuner
+📦 **Source (MIT, open source):** https://github.com/shubh835780/OptiSQL
 
-**What I learned:**
-- A full table scan on 1M rows is *brutally* slow — and embarrassingly easy to fix
-- Indexes are just the "index at the back of the book" — jump straight to the data
-- Tool-calling loops are the heart of every useful AI agent
-- Benchmarking properly (median, not mean) changes what you trust
+If you write SQL or build AI agents, I'd love your feedback — what should it tune next?
 
-🔗 **Repo (fully open source, MIT):** https://github.com/shubh835780/OptiSQL
-🖥️ **Even better — try it as a VS Code extension** (also works with GitHub Copilot):
-https://open-vsx.org/extension/shubh835780/optisql
-
-If you work with SQL or AI agents, I'd love your thoughts — what would you add next?
-
-#SQL #AI #MachineLearning #Databases #OpenSource #Python #LLM #DataEngineering
+#SQL #AI #MachineLearning #Databases #OpenSource #Python #LLM #VSCODE #DeveloperTools #DataEngineering
 
 ---
 
 ## Drafting notes (delete before posting)
 
-- Replace the query example in slide 3 (`benchmark.png`) with your own run if you record one.
-- Add your personal voice in one or two lines if you like — recruiters remember people, not just projects.
-- The `demo.gif` slot in the README is still a placeholder; a screen recording of the agent running would make slide 2/3 pop.
+- Swap in your own before/after numbers if you record a fresh run.
+- LinkedIn compresses PNGs; hero.png and icon.png are already optimized.
+- Add a personal line or two if you like — recruiters remember people, not just projects.
+- The `demo.gif` slot in the README is still a placeholder; a screen recording of the agent running would make this post pop.
